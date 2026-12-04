@@ -30,6 +30,7 @@ import {
   validateEnquiryForm,
 } from '@/lib/validation';
 import { cn, buildEnquiryMailtoUrl } from '@/lib/utils';
+import { generateSecureEnquiryId } from '@/lib/security';
 import { Badge } from '@/components/ui/Badge';
 
 export interface TrialEnquiryFormProps {
@@ -232,7 +233,7 @@ export function TrialEnquiryForm({ className, onSuccess }: TrialEnquiryFormProps
         // Genuine live delivery confirmed
         setSubmission({
           status: 'delivered',
-          enquiryId: result.enquiryId || 'BC-' + Date.now().toString(36).toUpperCase(),
+          enquiryId: result.enquiryId || generateSecureEnquiryId(),
           message: result.message || 'Enquiry successfully delivered.',
           data: sanitized,
         });

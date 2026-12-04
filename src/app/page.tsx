@@ -7,18 +7,12 @@ import { Faq } from '@/components/sections/Faq';
 import { TrialEnquiryForm } from '@/components/forms/TrialEnquiryForm';
 import { PhotoPlaceholder } from '@/components/ui/PhotoPlaceholder';
 import { siteConfig } from '@/config/siteConfig';
-
-function sanitizeJsonLdText(value: string): string {
-  return value
-    .replace(/<script\b[\s\S]*?<\/script>/gi, '')
-    .replace(/<\/?[a-z][^>]*>/gi, '')
-    .trim();
-}
+import { createSafeJsonLdHtml, sanitizeTextFragment } from '@/lib/security';
 
 function buildHomeJsonLd() {
   const baseUrl = siteConfig.brand.url;
   const orgId = `${baseUrl}/#organization`;
-  const orgName = sanitizeJsonLdText(siteConfig.brand.name) || 'BaseCase Learning';
+  const orgName = sanitizeTextFragment(siteConfig.brand.name) || 'BaseCase Learning';
 
   return {
     '@context': 'https://schema.org',
@@ -40,7 +34,7 @@ function buildHomeJsonLd() {
         url: baseUrl,
         logo: `${baseUrl}/images/basecase-logo.png`,
         image: `${baseUrl}/images/basecase-logo.png`,
-        description: sanitizeJsonLdText(siteConfig.brand.description),
+        description: sanitizeTextFragment(siteConfig.brand.description),
         email: siteConfig.brand.contact.email,
         telephone: siteConfig.brand.contact.phone,
         contactPoint: {
@@ -75,8 +69,8 @@ function buildHomeJsonLd() {
           name: 'Coding Classes & Computing Tuition',
           itemListElement: siteConfig.pricing.tiers.map((tier) => ({
             '@type': 'Offer',
-            name: sanitizeJsonLdText(tier.name),
-            description: sanitizeJsonLdText(tier.summary),
+            name: sanitizeTextFragment(tier.name),
+            description: sanitizeTextFragment(tier.summary),
             price: tier.price.replace(/[^0-9.]/g, ''),
             priceCurrency: 'SGD',
             url: `${baseUrl}/pricing`,
@@ -92,10 +86,10 @@ function buildHomeJsonLd() {
           position: index + 1,
           item: {
             '@type': 'Course',
-            name: sanitizeJsonLdText(course.title),
-            description: sanitizeJsonLdText(`${course.tagline}. ${course.intendedLearner}`),
-            educationalLevel: sanitizeJsonLdText(course.intendedLearner),
-            teaches: course.learningGoals.map((goal) => sanitizeJsonLdText(goal)),
+            name: sanitizeTextFragment(course.title),
+            description: sanitizeTextFragment(`${course.tagline}. ${course.intendedLearner}`),
+            educationalLevel: sanitizeTextFragment(course.intendedLearner),
+            teaches: course.learningGoals.map((goal) => sanitizeTextFragment(goal)),
             provider: {
               '@id': orgId,
             },
@@ -107,10 +101,10 @@ function buildHomeJsonLd() {
         '@id': `${baseUrl}/#faq`,
         mainEntity: siteConfig.faqs.map((faq) => ({
           '@type': 'Question',
-          name: sanitizeJsonLdText(faq.question),
+          name: sanitizeTextFragment(faq.question),
           acceptedAnswer: {
             '@type': 'Answer',
-            text: sanitizeJsonLdText(faq.answer),
+            text: sanitizeTextFragment(faq.answer),
           },
         })),
       },
@@ -125,9 +119,7 @@ export default function HomePage() {
     <div className="space-y-0 bg-white">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c'),
-        }}
+        dangerouslySetInnerHTML={createSafeJsonLdHtml(jsonLd)}
       />
       {/* 1. Hero Section */}
       <Hero />

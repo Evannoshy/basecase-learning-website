@@ -296,7 +296,7 @@ export const siteConfig: SiteConfig = {
 
   navigation: [
     { label: "Classes", href: "/classes" },
-    { label: "Projects", href: "/projects" },
+    { label: "Bootcamp", href: "/projects" },
     { label: "Mentors", href: "#mentors" },
     { label: "Pricing", href: "/pricing" },
     { label: "FAQs", href: "#faqs" },

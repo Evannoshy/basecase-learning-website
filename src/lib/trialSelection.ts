@@ -1,3 +1,5 @@
+import { siteConfig } from '@/config/siteConfig';
+
 export const TRIAL_SELECT_EVENT = 'basecase:select-trial';
 
 export interface TrialSelectionDetail {
@@ -28,10 +30,24 @@ export function subscribeTrialSelection(
   }
 
   const listener = (event: Event) => {
-    const customEvent = event as CustomEvent<TrialSelectionDetail>;
-    if (customEvent.detail?.preferredCourse) {
-      handler(customEvent.detail);
+    const detail = (event as CustomEvent<TrialSelectionDetail>).detail;
+    if (
+      typeof detail?.preferredCourse !== 'string' ||
+      !siteConfig.enquiryConfig.coursePreferences.includes(detail.preferredCourse)
+    ) {
+      return;
     }
+
+    const codingExperience =
+      typeof detail.codingExperience === 'string' &&
+      siteConfig.enquiryConfig.experienceLevels.includes(detail.codingExperience)
+        ? detail.codingExperience
+        : undefined;
+
+    handler({
+      preferredCourse: detail.preferredCourse,
+      ...(codingExperience ? { codingExperience } : {}),
+    });
   };
 
   window.addEventListener(TRIAL_SELECT_EVENT, listener);

@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { siteConfig } from '@/config/siteConfig';
+import { sanitizeMarkdownPath } from '@/lib/security';
 
 function homeMarkdown(): string {
   const { brand, courses, pricing, faqs } = siteConfig;
@@ -64,10 +65,11 @@ Book a coding trial online at ${brand.url}/#trial-enquiry or see [llms.txt](${br
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
-  const targetPath = (searchParams.get('path') || '/').replace(/\/+$/, '') || '/';
+  const targetPath = sanitizeMarkdownPath(searchParams.get('path'));
   const headers = {
     'Content-Type': 'text/markdown; charset=utf-8',
     Vary: 'Accept',
+    'X-Content-Type-Options': 'nosniff',
   };
 
   if (targetPath === '/') {

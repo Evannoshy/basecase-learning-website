@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, CheckCircle2, Info, MessageCircle } from 'lucide
 import { siteConfig } from '@/config/siteConfig';
 import { TrialEnquiryForm } from '@/components/forms/TrialEnquiryForm';
 import { cn } from '@/lib/utils';
+import { createSafeJsonLdHtml } from '@/lib/security';
 
 export const metadata: Metadata = {
   title: 'Tuition Fees & Pricing',
@@ -79,9 +80,7 @@ export default function PricingPage() {
     <div className="bg-white">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(pricingJsonLd).replace(/</g, '\\u003c'),
-        }}
+        dangerouslySetInnerHTML={createSafeJsonLdHtml(pricingJsonLd)}
       />
       {/* Top Breadcrumb Navigation */}
       <div className="bg-slate-50 border-b border-slate-300">

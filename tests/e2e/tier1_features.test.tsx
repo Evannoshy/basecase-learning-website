@@ -91,8 +91,8 @@ describe('Tier 1: Feature Coverage (E2E Full Platform Verification)', () => {
       const classesLinks = within(header).getAllByRole('link', { name: /classes/i });
       expect(classesLinks.some((l) => l.getAttribute('href') === '/classes')).toBe(true);
 
-      const projectsLinks = within(header).getAllByRole('link', { name: /projects/i });
-      expect(projectsLinks.some((l) => l.getAttribute('href') === '/projects')).toBe(true);
+      const bootcampLinks = within(header).getAllByRole('link', { name: /bootcamp/i });
+      expect(bootcampLinks.some((l) => l.getAttribute('href') === '/projects')).toBe(true);
 
       expect(within(header).queryByRole('link', { name: /^courses$/i })).not.toBeInTheDocument();
 

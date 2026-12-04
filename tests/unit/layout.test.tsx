@@ -43,7 +43,7 @@ describe('Header Component', () => {
 
     // Check presence of coding-focused navigation links (Courses is not in top nav)
     expect(screen.getAllByText('Classes').length).toBeGreaterThan(0);
-    expect(screen.getAllByText('Projects').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('Bootcamp').length).toBeGreaterThan(0);
     expect(screen.getAllByText('Pricing').length).toBeGreaterThan(0);
     expect(screen.getAllByText('Mentors').length).toBeGreaterThan(0);
     expect(screen.getAllByText('FAQs').length).toBeGreaterThan(0);
