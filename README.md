@@ -29,3 +29,7 @@ Run tests:
 ```bash
 npm test
 ```
+
+## Automated checks
+
+[GitHub Actions](https://github.com/Evannoshy/basecase-learning-website/actions/workflows/tests.yml) runs the TypeScript check, Vitest suite, and production build on pull requests and pushes to main. The workflow uses Node 22 and the committed npm lockfile. Tests under `tests/e2e` run in jsdom; they are component/integration tests rather than a browser automation suite.
